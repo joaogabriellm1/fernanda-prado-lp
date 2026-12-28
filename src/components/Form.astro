@@ -1,0 +1,970 @@
+---
+import fernandaImage from "../assets/img/fernanda-img.webp";
+import fernandaMark from "../assets/icon/icone_FernandaPrado.svg";
+
+const FORM_CONFIG = {
+  title1: "Dê o primeiro passo rumo ao seu",
+  titleSpan: "controle financeiro!",
+  description:
+    "Preencha o formulário abaixo e nossa equipe irá explicar como você pode ter acesso à PlanFi.",
+  endpoint: "https://formsubmit.co/ajax/contato@fernandaprado.com.br",
+  submitLabel: "Enviar",
+  submittingLabel: "Enviando...",
+  successMessage: "Mensagem enviada com sucesso.",
+  errorMessage: "Não foi possível enviar sua mensagem agora. Tente novamente.",
+  fields: {
+    name: "Nome",
+    email: "E-mail",
+    phone: "Telefone",
+    profession: "Profissão",
+    message: "Mensagem",
+  },
+  image: {
+    src: fernandaImage.src,
+    alt: "Fernanda Prado",
+    width: 517,
+    height: 882,
+  },
+};
+---
+
+<section class="contact-form" aria-labelledby="contact-form-title">
+  <div class="contact-form__inner" id="contato">
+    <div class="contact-form__visual" aria-hidden="true">
+      <img
+        class="contact-form__mark"
+        src={fernandaMark.src}
+        alt=""
+        loading="lazy"
+      />
+      <img
+        class="contact-form__image"
+        src={FORM_CONFIG.image.src}
+        alt=""
+        width={FORM_CONFIG.image.width}
+        height={FORM_CONFIG.image.height}
+        loading="lazy"
+      />
+    </div>
+
+    <div class="contact-form__panel">
+      <div class="contact-form__copy">
+        <h2 id="contact-form-title">{FORM_CONFIG.title1} <span>{FORM_CONFIG.titleSpan}</span></h2>
+        <p>{FORM_CONFIG.description}</p>
+      </div>
+
+      <form
+        class="contact-form__form"
+        action={FORM_CONFIG.endpoint}
+        method="post"
+        accept-charset="UTF-8"
+        data-contact-form
+        data-endpoint={FORM_CONFIG.endpoint}
+        data-submit-label={FORM_CONFIG.submitLabel}
+        data-submitting-label={FORM_CONFIG.submittingLabel}
+        data-success-message={FORM_CONFIG.successMessage}
+        data-error-message={FORM_CONFIG.errorMessage}
+        novalidate
+      >
+        <input
+          type="hidden"
+          name="_subject"
+          value="Novo formulário do site Fernanda Prado"
+        />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_replyto" data-replyto-field />
+        <input type="hidden" name="Origem" value="LP Fernanda Prado" />
+
+        <div class="contact-form__honeypot" aria-hidden="true">
+          <label for="contact-website">Site</label>
+          <input
+            id="contact-website"
+            name="_honey"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="contact-form__field">
+          <label class="contact-form__label" for="contact-name"
+            >{FORM_CONFIG.fields.name}</label
+          >
+          <input
+            id="contact-name"
+            name="Nome"
+            type="text"
+            placeholder={FORM_CONFIG.fields.name}
+            autocomplete="name"
+            maxlength="100"
+            required
+            aria-describedby="contact-name-error"
+          />
+          <p
+            class="contact-form__field-error"
+            id="contact-name-error"
+            data-field-error="name"
+          >
+          </p>
+        </div>
+
+        <div class="contact-form__field">
+          <label class="contact-form__label" for="contact-email"
+            >{FORM_CONFIG.fields.email}</label
+          >
+          <input
+            id="contact-email"
+            name="E-mail"
+            type="email"
+            placeholder={FORM_CONFIG.fields.email}
+            autocomplete="email"
+            maxlength="254"
+            required
+            aria-describedby="contact-email-error"
+          />
+          <p
+            class="contact-form__field-error"
+            id="contact-email-error"
+            data-field-error="email"
+          >
+          </p>
+        </div>
+
+        <div class="contact-form__field">
+          <label class="contact-form__label" for="contact-phone"
+            >{FORM_CONFIG.fields.phone}</label
+          >
+          <div class="contact-form__phone-control">
+            <label class="contact-form__phone-country-label" for="contact-phone-country">País do telefone</label>
+            <div class="contact-form__phone-country-display" data-phone-country-display aria-hidden="true">+55</div>
+            <select id="contact-phone-country" class="contact-form__phone-country" data-phone-country aria-label="País do telefone">
+              <option value="55" selected>🇧🇷 Brasil +55</option>
+              <option value="351">🇵🇹 Portugal +351</option>
+              <option value="1">🇺🇸 Estados Unidos +1</option>
+              <option value="54">🇦🇷 Argentina +54</option>
+              <option value="56">🇨🇱 Chile +56</option>
+              <option value="57">🇨🇴 Colômbia +57</option>
+              <option value="52">🇲🇽 México +52</option>
+              <option value="34">🇪🇸 Espanha +34</option>
+              <option value="33">🇫🇷 França +33</option>
+              <option value="44">🇬🇧 Reino Unido +44</option>
+              <option value="49">🇩🇪 Alemanha +49</option>
+              <option value="39">🇮🇹 Itália +39</option>
+              <option value="81">🇯🇵 Japão +81</option>
+              <option value="86">🇨🇳 China +86</option>
+              <option value="7">Rússia +7</option><option value="27">África do Sul +27</option><option value="30">Grécia +30</option><option value="31">Países Baixos +31</option><option value="32">Bélgica +32</option><option value="41">Suíça +41</option><option value="43">Áustria +43</option><option value="45">Dinamarca +45</option><option value="46">Suécia +46</option><option value="47">Noruega +47</option><option value="48">Polônia +48</option><option value="51">Peru +51</option><option value="53">Cuba +53</option><option value="58">Venezuela +58</option><option value="61">Austrália +61</option><option value="64">Nova Zelândia +64</option><option value="65">Singapura +65</option><option value="66">Tailândia +66</option><option value="82">Coreia do Sul +82</option><option value="90">Turquia +90</option><option value="91">Índia +91</option><option value="971">Emirados Árabes Unidos +971</option><option value="972">Israel +972</option>
+            </select>
+            <input class="contact-form__country-search" data-country-search type="search" placeholder="Buscar país ou prefixo" aria-label="Buscar país ou prefixo" />
+            <div class="contact-form__country-menu" data-country-menu role="listbox" aria-label="Países"></div>
+            <input
+            id="contact-phone"
+            name="Telefone"
+            type="tel"
+            placeholder="(DD) 00000-0000"
+            autocomplete="tel"
+            inputmode="numeric"
+            pattern="\+55 \([0-9]{2}\) [0-9]{5}-[0-9]{4}"
+            maxlength="19"
+            required
+            data-phone-input
+            aria-describedby="contact-phone-error"
+            />
+          </div>
+          <p
+            class="contact-form__field-error"
+            id="contact-phone-error"
+            data-field-error="phone"
+          >
+          </p>
+        </div>
+
+        <div class="contact-form__field">
+          <label class="contact-form__label" for="contact-profession"
+            >{FORM_CONFIG.fields.profession}</label
+          >
+          <input
+            id="contact-profession"
+            name="Profissão"
+            type="text"
+            placeholder={FORM_CONFIG.fields.profession}
+            autocomplete="organization-title"
+            maxlength="120"
+            required
+            aria-describedby="contact-profession-error"
+          />
+          <p
+            class="contact-form__field-error"
+            id="contact-profession-error"
+            data-field-error="profession"
+          >
+          </p>
+        </div>
+
+        <div class="contact-form__field contact-form__field--message">
+          <label class="contact-form__label" for="contact-message"
+            >{FORM_CONFIG.fields.message}</label
+          >
+          <textarea
+            id="contact-message"
+            name="Mensagem"
+            placeholder={FORM_CONFIG.fields.message}
+            maxlength="3000"
+            required
+            aria-describedby="contact-message-error"></textarea>
+          <p
+            class="contact-form__field-error"
+            id="contact-message-error"
+            data-field-error="message"
+          >
+          </p>
+        </div>
+
+        <p class="contact-form__status" data-form-status aria-live="polite"></p>
+
+        <button class="contact-form__submit" type="submit" data-submit-button>
+          <span data-submit-label>{FORM_CONFIG.submitLabel}</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="contact-form__popup" data-contact-popup aria-hidden="true" hidden>
+  <div
+    class="contact-form__popup-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="contact-popup-title"
+  >
+    <button
+      class="contact-form__popup-close"
+      type="button"
+      aria-label="Fechar mensagem"
+      data-contact-popup-close
+    >
+      X
+    </button>
+    <h3 class="contact-form__popup-title" id="contact-popup-title">
+      Obrigado!
+    </h3>
+    <p class="contact-form__popup-text">
+      Recebemos seu formulário e em breve entraremos em contato.
+    </p>
+  </div>
+</div>
+
+<style>
+  .contact-form {
+    background: #132528;
+    color: var(--color-branco);
+    overflow: hidden;
+  }
+
+  .contact-form__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(26rem, 43rem) minmax(30rem, 41rem);
+    align-items: center;
+    justify-content: center;
+    column-gap: clamp(4rem, 8vw, 9rem);
+    width: min(100%, 1540px);
+    min-height: 48.8rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.5rem, 5vw, 3.75rem);
+  }
+
+  .contact-form__visual {
+    position: relative;
+    align-self: stretch;
+    min-height: 48.8rem;
+  }
+
+  .contact-form__image {
+    --contact-image-x: 0rem;
+    position: absolute;
+    z-index: 2;
+    right: 1rem;
+    bottom: 0;
+    width: min(31vw, 32.35rem);
+    max-height: calc(100% - 2rem);
+    height: auto;
+    object-fit: contain;
+    transform: translateX(var(--contact-image-x));
+    filter: drop-shadow(0 1rem 1.6rem rgba(0, 0, 0, 0.18));
+  }
+
+  .contact-form__mark {
+    position: absolute;
+    z-index: 1;
+    right: -1.5rem;
+    bottom: 4.4rem;
+    width: min(36vw, 33rem);
+    height: auto;
+    opacity: 0.95;
+  }
+
+  .contact-form__panel {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+  }
+
+  .contact-form h2,
+  .contact-form p {
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .contact-form h2 {
+    max-width: 13.4em;
+    font-size: clamp(2.45rem, 3vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .contact-form h2 span {
+    font-weight: 700;
+  }
+
+  .contact-form__copy p {
+    max-width: 39rem;
+    margin-top: 1.8rem;
+    font-size: clamp(1rem, 1.12vw, 1.12rem);
+    font-weight: 400;
+    line-height: 1.18;
+  }
+
+  .contact-form__form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem 0.9rem;
+    margin-top: 3.25rem;
+  }
+
+  .contact-form__field {
+    min-width: 0;
+  }
+
+  .contact-form__field--message,
+  .contact-form__status,
+  .contact-form__honeypot {
+    grid-column: 1 / -1;
+  }
+
+  .contact-form__label,
+  .contact-form__honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    border: 1px solid rgba(97, 143, 172, 0.65);
+    border-radius: 0.4rem;
+    background: var(--color-branco);
+    color: var(--color-azul-escuro);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.2;
+    outline: none;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .contact-form input {
+    height: 3.2rem;
+    padding: 0 0.9rem;
+  }
+
+  .contact-form__phone-control { 
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 20%) minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+  .contact-form__phone-country { 
+    display: none;
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    z-index: 1; 
+    width: 25%; 
+    height: 100%; 
+    opacity: 0; 
+    pointer-events: none; 
+  }
+  .contact-form__phone-country-display {
+    position: relative; 
+    z-index: 3; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    width: 100%; 
+    height: 3.2rem; 
+    padding: 0 0.9rem; 
+    border: 1px solid rgba(97, 143, 172, 0.65); 
+    border-radius: 0.4rem; 
+    background: var(--color-branco); 
+    color: var(--color-azul-escuro); 
+    font: inherit; 
+    font-size: 1rem; 
+    cursor: pointer; 
+  }
+
+  
+
+  .contact-form__country-search { position: absolute; top: calc(100%); left: 0; z-index: 4; display: none; width: 100% !important; height: 2.5rem; padding: 0 0.55rem; border: 1px solid #75b6c7; border-radius: 0.35rem; background: var(--color-branco); color: var(--color-azul-escuro); font: inherit; font-size: 0.78rem; }
+  .contact-form__phone-control.is-country-open .contact-form__country-search { display: block; }
+  .contact-form__country-menu { position: absolute; top: calc(100% + 3rem); left: 0; z-index: 5; display: none; width: 100%; max-height: 15rem; overflow-y: auto; border: 1px solid rgba(97, 143, 172, 0.65); border-radius: 0.35rem; background: var(--color-branco); box-shadow: 0 0.7rem 1.4rem rgba(0,0,0,.2); }
+  .contact-form__phone-control.is-country-open .contact-form__country-menu { display: block; }
+  :global(.contact-form__country-option) { display: flex !important; align-items: center; gap: .65rem; box-sizing: border-box; width: 100% !important; min-width: 100%; padding: .55rem .8rem; border: 0; background: transparent; color: var(--color-azul-escuro) !important; font: inherit; font-size: .78rem; line-height: 1.2; text-align: left; cursor: pointer; }
+  :global(.contact-form__country-option:hover), :global(.contact-form__country-option[aria-selected="true"]) { background: #e8f3f7; color: var(--color-azul-escuro) !important; }
+  @media (max-width: 900px) { :global(.contact-form__country-option) { font-size: .9rem; } }
+  .contact-form__phone-control.is-country-open .contact-form__phone-country-display { border-color: #75b6c7; box-shadow: 0 0 0 3px rgba(117, 182, 199, 0.28); }
+  .contact-form__phone-country-label { display: none; }
+
+  .contact-form textarea {
+    min-height: 9.9rem;
+    resize: vertical;
+    padding: 0.95rem 0.9rem;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: rgba(80, 80, 80, 0.52);
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus,
+  .contact-form :global(.iti__selected-country:focus-visible) {
+    border-color: #75b6c7;
+    box-shadow: 0 0 0 3px rgba(117, 182, 199, 0.28);
+  }
+
+  .contact-form [aria-invalid="true"] {
+    border-color: #ff9f9f;
+    box-shadow: 0 0 0 3px rgba(255, 159, 159, 0.2);
+  }
+
+  .contact-form__field-error,
+  .contact-form__status {
+    min-height: 1rem;
+    margin-top: 0.35rem;
+    color: #ffd1d1;
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+
+  .contact-form__status {
+    color: color-mix(
+      in srgb,
+      var(--color-branco) 82%,
+      var(--color-gradiente-fim) 18%
+    );
+  }
+
+  .contact-form__status.is-success {
+    color: var(--color-verde);
+  }
+
+  .contact-form__submit {
+    justify-self: start;
+    min-width: 7.9rem;
+    min-height: 3.25rem;
+    padding: 0.8rem 1.8rem;
+    border: 1px solid #75b6c7;
+    border-radius: 999px;
+    background: transparent;
+    color: #75b6c7;
+    font: inherit;
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease,
+      color 0.18s ease,
+      opacity 0.18s ease;
+  }
+
+  .contact-form__submit:hover,
+  .contact-form__submit:focus-visible {
+    background: #75b6c7;
+    color: var(--color-azul-escuro);
+    transform: translateY(-1px);
+  }
+
+  .contact-form__submit:disabled {
+    cursor: wait;
+    opacity: 0.58;
+    transform: none;
+  }
+
+  .contact-form__popup {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(26, 35, 37, 0.58);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .contact-form__popup.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .contact-form__popup-dialog {
+    position: relative;
+    width: min(100%, 26rem);
+    border: 1px solid rgba(117, 182, 199, 0.35);
+    border-radius: 1.25rem;
+    background: var(--color-azul-escuro);
+    color: var(--color-branco);
+    padding: 2.35rem 2rem 2rem;
+    text-align: center;
+    box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.28);
+    transform: translateY(0.5rem);
+    transition: transform 0.25s ease;
+  }
+
+  .contact-form__popup.is-open .contact-form__popup-dialog {
+    transform: translateY(0);
+  }
+
+  .contact-form__popup-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    min-width: 2rem;
+    height: 2rem;
+    min-height: 2rem;
+    padding: 0;
+    flex: 0 0 2rem;
+    box-sizing: border-box;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--color-branco);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .contact-form__popup-title {
+    margin: 0;
+    color: #75b6c7;
+    font-size: 2rem;
+    line-height: 2.5;
+  }
+
+  .contact-form__popup-text {
+    margin: 0.85rem 0 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1180px) {
+    .contact-form__inner {
+      grid-template-columns: minmax(18rem, 28rem) minmax(28rem, 1fr);
+      column-gap: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .contact-form__image {
+      width: min(32vw, 25rem);
+      max-height: calc(100% - 2.25rem);
+      right: 0;
+    }
+
+    .contact-form__mark {
+      right: -2.5rem;
+      bottom: 5rem;
+      width: min(39vw, 27rem);
+    }
+
+    .contact-form h2 {
+      font-size: 2.35rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .contact-form__inner {
+      display: block;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .contact-form__visual {
+      min-height: 34rem;
+    }
+
+    .contact-form__image {
+      --contact-image-x: -50%;
+      left: 50%;
+      right: auto;
+      width: min(84vw, 21.5rem);
+      max-height: calc(100% - 1.75rem);
+    }
+
+    .contact-form__mark {
+      right: auto;
+      bottom: 7.4rem;
+      left: 50%;
+      width: min(112vw, 29rem);
+      transform: translateX(-50%);
+    }
+
+    .contact-form__panel {
+      width: min(calc(100% - 2.5rem), 36rem);
+      margin: -4.6rem auto 0;
+      padding: 1.5rem 1.1rem 1.25rem;
+      background: rgba(26, 35, 37, 0.92);
+      border: 1px solid rgba(217, 227, 235, 0.12);
+      border-radius: 1.25rem;
+      box-shadow: 0 1rem 2.2rem rgba(0, 0, 0, 0.24);
+    }
+
+    .contact-form h2 {
+      max-width: 100%;
+      font-size: clamp(1.9rem, 7.4vw, 2.18rem);
+      line-height: 1.08;
+    }
+
+    .contact-form__copy p {
+      margin-top: 1.2rem;
+      font-size: 1rem;
+      line-height: 1.18;
+    }
+
+    .contact-form__form {
+      grid-template-columns: 1fr;
+      gap: 0.72rem;
+      margin-top: 1rem;
+    }
+
+    .contact-form input {
+      height: 3.1rem;
+    }
+    .contact-form__phone-country { height: 3.1rem; font-size: 0.82rem; }
+
+    .contact-form textarea {
+      min-height: 7.9rem;
+    }
+
+    .contact-form__submit {
+      justify-self: stretch;
+      min-height: 2.15rem;
+      padding: 0.58rem 1.2rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .contact-form__visual {
+      min-height: 33.7rem;
+    }
+
+    .contact-form__image {
+      width: 21rem;
+    }
+
+    .contact-form__panel {
+      width: calc(100% - 2.5rem);
+      margin-top: -4.55rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      font-size: 0.95rem;
+    }
+    .contact-form__phone-control { grid-template-columns: minmax(0, 25%) minmax(0, 1fr); }
+    .contact-form__phone-country { padding-inline: 0.35rem; font-size: 0.76rem; }
+  }
+
+</style>
+
+<script>
+  const form = document.querySelector("[data-contact-form]");
+  const popup = document.querySelector("[data-contact-popup]");
+  const popupClose = document.querySelector("[data-contact-popup-close]");
+  let popupTimer: number | undefined;
+
+  const closePopup = () => {
+    if (!(popup instanceof HTMLElement)) return;
+
+    popup.classList.remove("is-open");
+    popup.setAttribute("aria-hidden", "true");
+    window.clearTimeout(popupTimer);
+    window.setTimeout(() => {
+      popup.hidden = true;
+    }, 250);
+  };
+
+  const openPopup = () => {
+    if (!(popup instanceof HTMLElement)) return;
+
+    window.clearTimeout(popupTimer);
+    popup.hidden = false;
+    popup.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => {
+      popup.classList.add("is-open");
+    });
+    popupTimer = window.setTimeout(closePopup, 10000);
+  };
+
+  if (popup instanceof HTMLElement) {
+    popup.addEventListener("click", (event) => {
+      if (event.target === popup) closePopup();
+    });
+  }
+
+  if (popupClose instanceof HTMLButtonElement) {
+    popupClose.addEventListener("click", closePopup);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closePopup();
+  });
+
+  if (form instanceof HTMLFormElement) {
+    const endpoint = form.dataset.endpoint ?? form.action;
+    const defaultSubmitLabel = form.dataset.submitLabel ?? "Enviar";
+    const submittingLabel = form.dataset.submittingLabel ?? "Enviando...";
+    const successMessage =
+      form.dataset.successMessage ?? "Mensagem enviada com sucesso.";
+    const errorMessage =
+      form.dataset.errorMessage ??
+      "Não foi possível enviar sua mensagem agora. Tente novamente.";
+    const phoneInput = form.querySelector("[data-phone-input]");
+    const countrySelect = form.querySelector("[data-phone-country]");
+    const countryDisplay = form.querySelector("[data-phone-country-display]");
+    const getDialCode = () => countrySelect instanceof HTMLSelectElement ? countrySelect.value : "55";
+    const isBrazil = () => getDialCode() === "55";
+    const updatePhone = () => {
+      if (!(phoneInput instanceof HTMLInputElement)) return;
+      phoneInput.placeholder = "Telefone";
+      phoneInput.pattern = isBrazil() ? "\\([0-9]{2}\\) [0-9]{5}-[0-9]{4}" : "[0-9]{6,15}";
+      phoneInput.maxLength = isBrazil() ? 16 : 15;
+      phoneInput.value = "";
+    };
+    const emailInput = form.querySelector("#contact-email");
+    const replyToField = form.querySelector("[data-replyto-field]");
+    const submitButton = form.querySelector("[data-submit-button]");
+    const submitLabel = form.querySelector("[data-submit-label]");
+    const status = form.querySelector("[data-form-status]");
+    const errors = form.querySelectorAll("[data-field-error]");
+    const fields = Array.from(form.elements).filter(
+      (element) =>
+        element instanceof HTMLInputElement ||
+        element instanceof HTMLTextAreaElement,
+    );
+
+    const clearErrors = () => {
+      errors.forEach((error) => {
+        error.textContent = "";
+      });
+
+      fields.forEach((field) => {
+        field.removeAttribute("aria-invalid");
+      });
+
+      if (status) {
+        status.textContent = "";
+        status.classList.remove("is-success");
+      }
+    };
+
+    const setFieldError = (fieldName: string, message: string) => {
+      const field = form.elements.namedItem(fieldName);
+      const error = form.querySelector(`[data-field-error="${fieldName}"]`);
+
+      if (field instanceof HTMLElement) {
+        field.setAttribute("aria-invalid", "true");
+      }
+
+      if (error) {
+        error.textContent = message;
+      }
+    };
+
+    if (phoneInput instanceof HTMLInputElement) {
+      if (countrySelect instanceof HTMLSelectElement) {
+        const countryNames: Record<string, string> = { "55":"Brasil", "351":"Portugal", "1":"Estados Unidos", "54":"Argentina", "56":"Chile", "57":"Colômbia", "52":"México", "34":"Espanha", "33":"França", "44":"Reino Unido", "49":"Alemanha", "39":"Itália", "81":"Japão", "86":"China", "7":"Rússia", "27":"África do Sul", "30":"Grécia", "31":"Países Baixos", "32":"Bélgica", "41":"Suíça", "43":"Áustria", "45":"Dinamarca", "46":"Suécia", "47":"Noruega", "48":"Polônia", "51":"Peru", "53":"Cuba", "58":"Venezuela", "61":"Austrália", "64":"Nova Zelândia", "65":"Singapura", "66":"Tailândia", "82":"Coreia do Sul", "90":"Turquia", "91":"Índia", "971":"Emirados Árabes Unidos", "972":"Israel" };
+        Array.from(countrySelect.options).forEach((option) => { option.textContent = `+${option.value} ${countryNames[option.value] ?? "País"}`; });
+        const countrySearch = form.querySelector("[data-country-search]");
+        const countryMenu = form.querySelector("[data-country-menu]");
+        const updateCountryDisplay = () => { if (countryDisplay) countryDisplay.textContent = `+${countrySelect.value}`; };
+        updateCountryDisplay();
+        countryDisplay?.addEventListener("click", () => {
+          countryDisplay.parentElement?.classList.add("is-country-open");
+          if (countrySearch instanceof HTMLInputElement) countrySearch.focus();
+        });
+        const countryControl = countryDisplay?.parentElement;
+        document.addEventListener("click", (event) => {
+          if (countryControl && event.target instanceof Node && !countryControl.contains(event.target)) {
+            countryControl.classList.remove("is-country-open");
+          }
+        });
+        countrySelect.addEventListener("change", updateCountryDisplay);
+        if (countryMenu instanceof HTMLElement) {
+          Array.from(countrySelect.options).forEach((option) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "contact-form__country-option";
+            button.dataset.countryValue = option.value;
+            button.setAttribute("role", "option");
+            button.innerHTML = `<span>+${option.value}</span><span>${countryNames[option.value] ?? "País"}</span>`;
+            button.setAttribute("aria-selected", option.selected ? "true" : "false");
+            button.addEventListener("click", () => {
+              countrySelect.value = option.value;
+              countrySelect.dispatchEvent(new Event("change", { bubbles: true }));
+              countryMenu.parentElement?.classList.remove("is-country-open");
+              if (countrySearch instanceof HTMLInputElement) countrySearch.value = "";
+              countryMenu.querySelectorAll(".contact-form__country-option").forEach((item) => item.setAttribute("aria-selected", item === button ? "true" : "false"));
+            });
+            countryMenu.append(button);
+          });
+        }
+        if (countrySearch instanceof HTMLInputElement) {
+          countrySearch.addEventListener("input", () => {
+            const query = countrySearch.value.trim().toLowerCase().replace("+", "");
+            Array.from(countrySelect.options).forEach((option) => {
+              const matches = !query || option.textContent.toLowerCase().includes(query) || option.value.includes(query);
+              option.hidden = !matches;
+              countryMenu?.querySelector(`[data-country-value="${option.value}"]`)?.toggleAttribute("hidden", !matches);
+            });
+          });
+        }
+      }
+      const formatPhone = (value: string) => {
+        const digits = value.replace(/\D/g, "");
+        const dialCode = getDialCode();
+        const nationalNumber = digits.startsWith(dialCode) ? digits.slice(dialCode.length, isBrazil() ? 13 : 15) : digits.slice(0, isBrazil() ? 11 : 15);
+        if (!isBrazil()) return nationalNumber;
+        const areaCode = nationalNumber.slice(0, 2);
+        const subscriber = nationalNumber.slice(2);
+
+        let formatted = "";
+        if (areaCode.length) formatted += `(${areaCode}`;
+        if (areaCode.length === 2) formatted += ")";
+        if (subscriber.length) formatted += ` ${subscriber.slice(0, 5)}`;
+        if (subscriber.length > 5) formatted += `-${subscriber.slice(5, 9)}`;
+        return formatted;
+      };
+
+      updatePhone();
+      phoneInput.addEventListener("input", () => {
+        phoneInput.value = formatPhone(phoneInput.value);
+      });
+      phoneInput.addEventListener("focus", () => {
+        if (!phoneInput.value) updatePhone();
+      });
+      countrySelect?.addEventListener("change", updatePhone);
+      phoneInput.addEventListener("click", () => {
+        countryDisplay?.parentElement?.classList.remove("is-country-open");
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (submitButton instanceof HTMLButtonElement && submitButton.disabled)
+        return;
+
+      clearErrors();
+
+      if (!form.reportValidity()) return;
+
+      if (submitButton instanceof HTMLButtonElement)
+        submitButton.disabled = true;
+      if (submitLabel) submitLabel.textContent = submittingLabel;
+
+      if (!endpoint.trim()) {
+        if (status) {
+          status.textContent =
+            "Configure o endpoint do FormSubmit antes de publicar.";
+          status.classList.remove("is-success");
+        }
+        if (submitButton instanceof HTMLButtonElement)
+          submitButton.disabled = false;
+        if (submitLabel) submitLabel.textContent = defaultSubmitLabel;
+        return;
+      }
+
+      if (
+        emailInput instanceof HTMLInputElement &&
+        replyToField instanceof HTMLInputElement
+      ) {
+        replyToField.value = emailInput.value.trim();
+      }
+
+      const formData = new FormData(form);
+      const dialCode = countrySelect instanceof HTMLSelectElement ? countrySelect.value : "55";
+      formData.set("Telefone", phoneInput instanceof HTMLInputElement ? `+${dialCode} ${phoneInput.value}` : "");
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+          },
+          body: formData,
+        });
+        const result = await response.json().catch(() => null);
+
+        if (!response.ok) {
+          if (status) {
+            const apiMessage = result?.message || result?.error;
+            status.textContent = apiMessage || errorMessage;
+            status.classList.remove("is-success");
+          }
+          return;
+        }
+
+        form.reset();
+
+        if (phoneInput instanceof HTMLInputElement) updatePhone();
+
+        if (status) {
+          status.textContent = "";
+          status.classList.add("is-success");
+        }
+
+        openPopup();
+      } catch {
+        if (status) {
+          status.textContent = errorMessage;
+          status.classList.remove("is-success");
+        }
+      } finally {
+        if (submitButton instanceof HTMLButtonElement)
+          submitButton.disabled = false;
+        if (submitLabel) submitLabel.textContent = defaultSubmitLabel;
+      }
+    });
+  }
+</script>

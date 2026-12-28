@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+	--color-azul-escuro: #1A2325;
+	--color-azul: #3F9190;
+	--color-azul-claro: #D9E3EB;
+	--color-gradiente-inicio: #618FAC;
+	--color-gradiente-fim: #669480;
+	--color-verde: #28f66d;
+	--color-preto: #000000;
+	--color-branco: #FFFFFF;
+	--font-base: 'Poppins', system-ui, sans-serif;
+	--transition-transform: transform 0.3s ease;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	font-family: var(--font-base);
+	background: var(--color-azul-escuro);
+	color: var(--color-branco);
+	scroll-behavior: smooth;
+	scroll-padding-top: var(--site-header-height, 0px);
+}
+
+body {
+	min-width: 320px;
+	margin: 0;
+	overflow-x: hidden;
+}
+
+/* Isola a página dos estilos globais do WordPress e do tema ativo. */
+.fernanda-prado-site {
+	display: flow-root;
+	min-width: 320px;
+	font-family: var(--font-base);
+	font-size: 16px;
+	line-height: normal;
+	color: var(--color-branco);
+	isolation: isolate;
+}
+
+.fernanda-prado-site,
+.fernanda-prado-site * {
+	box-sizing: border-box;
+}
+
+.fernanda-prado-site h1,
+.fernanda-prado-site h2,
+.fernanda-prado-site h3,
+.fernanda-prado-site h4,
+.fernanda-prado-site p,
+.fernanda-prado-site ul,
+.fernanda-prado-site ol {
+	margin-block-start: 0;
+	margin-block-end: 0;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+a {
+	color: inherit;
+}
+
+section[id] {
+	scroll-margin-top: var(--site-header-height, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}

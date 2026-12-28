@@ -1,0 +1,327 @@
+---
+import debtsImage from "../assets/img/dividas-img.webp";
+
+const debtsContent = {
+  title: "Dívidas",
+  description:
+    "Organize todas as dívidas em um só lugar, entenda quanto elas realmente custam e tenha um plano claro para quitá-las com segurança e tranquilidade.",
+  image: {
+    src: debtsImage.src,
+    alt: "Dashboard mostrando gráficos de dívidas financeiras",
+    width: 970,
+    height: 416,
+  },
+  benefits: [
+    "Faça o mapeamento de todas as suas dívidas e entenda o real impacto no seu orçamento",
+    "Descubra por onde começar a resolver, priorizando o que mais impacto o seu bolso",
+    "Acompanhe o progresso ao longo do tempo, sem complicação",
+  ],
+};
+---
+
+<section class="debts-section" aria-labelledby="debts-heading">
+  <div class="debts-section__inner" id="solucoes">
+    <div class="debts-section__body">
+      <div class="debts-section__content" data-debts-reveal>
+        <h2>{debtsContent.title}</h2>
+        <p class="debts-section__description">{debtsContent.description}</p>
+
+        <ul class="debts-section__benefits">
+          {
+            debtsContent.benefits.map((benefit) => (
+              <li>
+                <span aria-hidden="true">✓</span>
+                <p>{benefit}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="debts-section__visual">
+        <img
+          src={debtsContent.image.src}
+          alt={debtsContent.image.alt}
+          width={debtsContent.image.width}
+          height={debtsContent.image.height}
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .debts-section {
+    background: var(--color-branco);
+    color: var(--color-azul-escuro);
+    overflow: hidden;
+  }
+
+  .debts-section__inner {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 0 3rem clamp(1.25rem, 8vw, 10rem);
+  }
+
+  .debts-section h2,
+  .debts-section p,
+  .debts-section ul {
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .debts-section__body {
+    display: grid;
+    grid-template-columns: minmax(24rem, 38rem) minmax(0, 54rem);
+    align-items: center;
+    justify-content: end;
+    column-gap: clamp(2.5rem, 4vw, 5rem);
+    padding: 4rem 0;
+  }
+
+  .debts-section__content {
+    min-width: 0;
+    width: 80%;
+  }
+
+  .debts-section__content.is-reveal-ready {
+    opacity: 0;
+    transform: translateY(1.4rem);
+    transition:
+      opacity 1150ms cubic-bezier(0.2, 0.65, 0.2, 1),
+      transform 1150ms cubic-bezier(0.2, 0.65, 0.2, 1);
+  }
+
+  .debts-section__content.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .debts-section h2 {
+    font-size: clamp(2rem, 2.2vw, 2.3rem);
+    margin-bottom: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .debts-section__description {
+    max-width: 39rem;
+    margin-top: 2rem;
+    font-size: clamp(1rem, 1.45vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.32;
+  }
+
+  .debts-section__benefits {
+    display: grid;
+    gap: 1.45rem;
+    padding: 2rem 0 0 0;
+    list-style: none;
+  }
+
+  .debts-section__benefits li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    column-gap: 1.05rem;
+    align-items: start;
+  }
+
+  .debts-section__benefits span {
+    color: var(--color-azul);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .debts-section__benefits p {
+    max-width: 38rem;
+    font-size: clamp(1rem, 1.45vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.26;
+  }
+
+  .debts-section__visual {
+    position: relative;
+    justify-self: end;
+    width: min(50vw, 54rem);
+    margin-right: 0;
+  }
+
+  .debts-section__visual img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1.3rem 1.7rem rgba(0, 0, 0, 0.18));
+  }
+
+  @media (max-width: 1180px) {
+    .debts-section__inner {
+      padding-left: clamp(1.75rem, 6vw, 4.5rem);
+    }
+
+    .debts-section__body {
+      grid-template-columns: minmax(22rem, 32rem) minmax(0, 42rem);
+      column-gap: clamp(1.75rem, 3.5vw, 3rem);
+    }
+
+    .debts-section__visual {
+      width: min(47vw, 42rem);
+      margin-right: 0;
+    }
+
+    .debts-section__description {
+      font-size: 1.15rem;
+      line-height: 1.28;
+    }
+
+    .debts-section__benefits p {
+      font-size: 1.08rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .debts-section__inner {
+      width: 100%;
+      min-height: 0;
+      padding: 70px 0 0;
+    }
+
+    .debts-section__body {
+      grid-template-columns: 1fr;
+      row-gap: 2rem;
+      justify-items: center;
+      padding: 0;
+    }
+
+    .debts-section__content {
+      width: min(80%, 38rem);
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .debts-section h2 {
+      font-size: 2rem;
+    }
+
+    .debts-section__description {
+      max-width: 100%;
+      font-size: 1.1rem;
+      line-height: 1.25;
+    }
+
+    .debts-section__benefits {
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .debts-section__benefits p {
+      max-width: 100%;
+      font-size: 1.1rem;
+      line-height: 1.25;
+    }
+
+    .debts-section__visual {
+      justify-self: start;
+      width: calc(100% - 5%);
+      margin: 0 0 0 5%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .debts-section__inner {
+      padding: 2.5rem 0;
+    }
+
+    .debts-section__body {
+      row-gap: 1.7rem;
+      margin-top: 1.3rem;
+    }
+
+    .debts-section__content {
+      width: 89.2%;
+      margin: 0 auto;
+    }
+
+    .debts-section h2 {
+      font-size: 1.7rem;
+      line-height: 1.1;
+    }
+
+    .debts-section__description {
+      margin-top: 1.35rem;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+
+    .debts-section__benefits {
+      gap: 1.25rem;
+      margin-top: 1.55rem;
+    }
+
+    .debts-section__benefits li {
+      grid-template-columns: 1.05rem minmax(0, 1fr);
+      column-gap: 0.95rem;
+    }
+
+    .debts-section__benefits span {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .debts-section__benefits p {
+      font-size: 1.02rem;
+      line-height: 1.18;
+    }
+
+    .debts-section__visual {
+      width: 94.6%;
+      margin-left: 5.4%;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .debts-section__description,
+    .debts-section__benefits p {
+      font-size: 0.95rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .debts-section__content.is-reveal-ready {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const debtsReveal = document.querySelector("[data-debts-reveal]");
+
+  if (debtsReveal instanceof HTMLElement) {
+    const showReveal = () => debtsReveal.classList.add("is-visible");
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      showReveal();
+    } else {
+      debtsReveal.classList.add("is-reveal-ready");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            showReveal();
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.5, rootMargin: "0px" },
+      );
+
+      observer.observe(debtsReveal);
+    }
+  }
+</script>

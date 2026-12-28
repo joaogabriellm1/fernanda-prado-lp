@@ -1,0 +1,370 @@
+---
+import solutionImage from "../assets/img/solucao-img.webp";
+
+const solutionContent = {
+  heading1: "Uma",
+  headingSpan: "solução completa",
+  heading2: "para você",
+  title: "Conexão com Open Finance",
+  description:
+    "Conecte suas contas e importe suas movimentações automaticamente para ganhar tempo e ter uma visão mais clara da sua vida financeira.",
+  image: {
+    src: solutionImage.src,
+    alt: "Telas da PlanFi mostrando importação e classificação de transações com Open Finance",
+    width: 970,
+    height: 416,
+  },
+  benefits: [
+    "Categorização automática com a MaIA",
+    "Sugestões inteligentes para organizar seus gastos com mais consistência",
+    "Menos trabalho manual e mais agilidade para entender suas finanças",
+    "Tudo pronto para você acompanhar e tomar decisões com mais confiança",
+  ],
+};
+---
+
+<section class="solution-section" aria-labelledby="solution-heading">
+  <div class="solution-section__inner" id="solucoes">
+    <h2 id="solution-heading">{solutionContent.heading1} <span>{solutionContent.headingSpan}</span> {solutionContent.heading2}</h2>
+
+    <div class="solution-section__body">
+      <div class="solution-section__content" data-solution-reveal>
+        <h3>{solutionContent.title}</h3>
+        <p class="solution-section__description">
+          {solutionContent.description}
+        </p>
+
+        <ul class="solution-section__benefits">
+          {
+            solutionContent.benefits.map((benefit) => (
+              <li>
+                <span aria-hidden="true">✓</span>
+                <p>{benefit}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="solution-section__visual">
+        <img
+          src={solutionContent.image.src}
+          alt={solutionContent.image.alt}
+          width={solutionContent.image.width}
+          height={solutionContent.image.height}
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .solution-section {
+    background: var(--color-branco);
+    color: var(--color-azul-escuro);
+    overflow: hidden;
+  }
+
+  .solution-section__inner {
+    width: 100%;
+    min-height: 50.6rem;
+    margin: 0 auto;
+    padding: 6.15rem 0 6.25rem clamp(1.25rem, 8vw, 10rem);
+  }
+
+  .solution-section h2,
+  .solution-section h3,
+  .solution-section p,
+  .solution-section ul {
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .solution-section h2 {
+    padding-right: clamp(1.25rem, 8vw, 5rem);
+    text-align: center;
+    font-size: clamp(2.5rem, 3vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+  .solution-section h2 span{
+    font-weight: 700;
+  }
+
+  .solution-section__body {
+    display: grid;
+    grid-template-columns: minmax(24rem, 38rem) minmax(0, 54rem);
+    align-items: center;
+    justify-content: end;
+    column-gap: clamp(2.5rem, 4vw, 5rem);
+    margin-top: clamp(5.4rem, 7.4vw, 6.8rem);
+  }
+
+  .solution-section__content {
+    min-width: 0;
+    width: 80%;
+  }
+
+  .solution-section__content.is-reveal-ready {
+    opacity: 0;
+    transform: translateY(1.4rem);
+    transition:
+      opacity 1150ms cubic-bezier(0.2, 0.65, 0.2, 1),
+      transform 1150ms cubic-bezier(0.2, 0.65, 0.2, 1);
+  }
+
+  .solution-section__content.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .solution-section h3 {
+    font-size: clamp(2rem, 2.2vw, 2.3rem);
+    margin-bottom: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .solution-section__description {
+    max-width: 39rem;
+    margin-top: 2rem;
+    font-size: clamp(1rem, 1.45vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.32;
+  }
+
+  .solution-section__benefits {
+    display: grid;
+    gap: 1.45rem;
+    padding: 2rem 0 0 0;
+    list-style: none;
+  }
+
+  .solution-section__benefits li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    column-gap: 1.05rem;
+    align-items: start;
+  }
+
+  .solution-section__benefits span {
+    color: var(--color-azul);
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .solution-section__benefits p {
+    max-width: 38rem;
+    font-size: clamp(1rem, 1.45vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.26;
+  }
+
+  .solution-section__visual {
+    position: relative;
+    justify-self: end;
+    width: min(50vw, 54rem);
+    margin-right: 0;
+  }
+
+  .solution-section__visual img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 1.3rem 1.7rem rgba(0, 0, 0, 0.18));
+  }
+
+  @media (max-width: 1180px) {
+    .solution-section__inner {
+      padding-left: clamp(1.75rem, 6vw, 4.5rem);
+    }
+
+    .solution-section h2 {
+      padding-right: clamp(1.75rem, 6vw, 4.5rem);
+    }
+
+    .solution-section__body {
+      grid-template-columns: minmax(22rem, 32rem) minmax(0, 42rem);
+      column-gap: clamp(1.75rem, 3.5vw, 3rem);
+    }
+
+    .solution-section__visual {
+      width: min(47vw, 42rem);
+      margin-right: 0;
+    }
+
+    .solution-section__description {
+      font-size: 1.15rem;
+      line-height: 1.28;
+    }
+
+    .solution-section__benefits p {
+      font-size: 1.08rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .solution-section__inner {
+      width: 100%;
+      min-height: 0;
+      padding: 70px 0 0;
+    }
+
+    .solution-section h2 {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0;
+      font-size: 2.3rem;
+      line-height: 1.14;
+    }
+
+    .solution-section__body {
+      grid-template-columns: 1fr;
+      row-gap: 2rem;
+      justify-items: center;
+      margin-top: 4rem;
+    }
+
+    .solution-section__content {
+      width: min(80%, 38rem);
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .solution-section h3 {
+      font-size: 2rem;
+    }
+
+    .solution-section__description {
+      max-width: 100%;
+      font-size: 1.1rem;
+      line-height: 1.25;
+    }
+
+    .solution-section__benefits {
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .solution-section__benefits p {
+      max-width: 100%;
+      font-size: 1.1rem;
+      line-height: 1.25;
+    }
+
+    .solution-section__visual {
+      justify-self: start;
+      width: calc(100% - 5%);
+      margin: 0 0 0 5%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .solution-section__inner {
+      padding: 2.5rem 0;
+    }
+
+    .solution-section h2 {
+      width: 88%;
+      font-size: clamp(1.85rem, 8vw, 2rem);
+      line-height: 1.18;
+    }
+
+    .solution-section__body {
+      row-gap: 1.7rem;
+      margin-top: 4rem;
+    }
+
+    .solution-section__content {
+      width: 89.2%;
+      margin: 0 auto;
+    }
+
+    .solution-section h3 {
+      font-size: 1.35rem;
+      line-height: 1.1;
+    }
+
+    .solution-section__description {
+      margin-top: 1.35rem;
+      font-size: 1.02rem;
+      line-height: 1.2;
+    }
+
+    .solution-section__benefits {
+      gap: 1.25rem;
+      margin-top: 1.55rem;
+    }
+
+    .solution-section__benefits li {
+      grid-template-columns: 1.05rem minmax(0, 1fr);
+      column-gap: 0.95rem;
+    }
+
+    .solution-section__benefits span {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .solution-section__benefits p {
+      font-size: 1.02rem;
+      line-height: 1.18;
+    }
+
+    .solution-section__visual {
+      width: 94.6%;
+      margin-left: 5.4%;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .solution-section h2 {
+      font-size: 1.6rem;
+    }
+
+    .solution-section__description,
+    .solution-section__benefits p {
+      font-size: 0.95rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .solution-section__content.is-reveal-ready {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const solutionReveal = document.querySelector("[data-solution-reveal]");
+
+  if (solutionReveal instanceof HTMLElement) {
+    const showReveal = () => solutionReveal.classList.add("is-visible");
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      showReveal();
+    } else {
+      solutionReveal.classList.add("is-reveal-ready");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            showReveal();
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.5, rootMargin: "0px" },
+      );
+
+      observer.observe(solutionReveal);
+    }
+  }
+</script>

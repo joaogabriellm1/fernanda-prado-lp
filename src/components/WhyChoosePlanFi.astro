@@ -1,0 +1,337 @@
+---
+import circleNotchIcon from "../assets/icon/circle-notch.svg";
+import robotIcon from "../assets/icon/robot.svg";
+import layerGroupIcon from "../assets/icon/layer-group.svg";
+import lockIcon from "../assets/icon/lock.svg";
+
+const reasons = [
+  {
+    icon: circleNotchIcon.src,
+    title: "Controle total das finanças",
+    description:
+      "Tenha uma visão 360 das suas finanças: orçamento, dívidas, investimentos, objetivos, patrimônio e aposentadoria, tudo em um só lugar.",
+  },
+  {
+    icon: robotIcon.src,
+    title: "Integração com Inteligência Artificial",
+    description:
+      "Importe e organize suas movimentações bancárias sem esforço manual e as categorize com IA.",
+  },
+  {
+    icon: layerGroupIcon.src,
+    title: "Visual simples e intuitivo",
+    description:
+      "Interface simples e responsiva, pensada para facilitar decisões e acessar suas finanças no celular, tablet ou computador.",
+  },
+  {
+    icon: lockIcon.src,
+    title: "Segurança",
+    description:
+      "Plataforma com tecnologia de criptografia e rígidos protocolos de segurança para proteger a integridade e confidencialidade dos seus dados.",
+  },
+];
+
+const WhyChooseContent = {
+  ctaLabel: "Quero me cadastrar",
+  ctaLink: "https://fernandaprado.planfi.net/cadastro",
+};
+---
+
+<section
+  class="why-planfi"
+  id="por-que-escolher"
+  aria-labelledby="why-planfi-title"
+>
+  <div class="why-planfi__inner">
+    <h2 id="why-planfi-title">Por que escolher a <span>PlanFi?</span></h2>
+
+    <div class="why-planfi__cards">
+      {
+        reasons.map((reason, index) => (
+          <article
+            class="why-planfi__card"
+            data-why-planfi-reveal
+            style={`--reveal-delay: ${index * 110}ms`}
+          >
+            <img
+              src={reason.icon}
+              alt=""
+              width="35"
+              height="30"
+              loading="lazy"
+              aria-hidden="true"
+            />
+            <h3>{reason.title}</h3>
+            <p>{reason.description}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <a
+      class="why-planfi__cta"
+      href={WhyChooseContent.ctaLink}
+      target="_blank"
+      aria-label="Quero me cadastrar"
+    >
+      <span>{WhyChooseContent.ctaLabel}</span>
+      <svg height="18" width="18" aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+          <path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"
+          ></path>
+        </svg>
+    </a>
+  </div>
+</section>
+
+<style>
+  .why-planfi {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(97, 143, 172, 0.92) 0%,
+        rgba(102, 148, 128, 0.92) 100%
+      ),
+      var(--color-gradiente-inicio);
+    color: var(--color-branco);
+    overflow: hidden;
+  }
+
+  .why-planfi__inner {
+    width: min(100%, 1540px);
+    min-height: 44rem;
+    margin: 0 auto;
+    padding: clamp(4.8rem, 7vw, 6.1rem) clamp(1.4rem, 5vw, 3.75rem) 5.7rem;
+    text-align: center;
+  }
+
+  .why-planfi h2,
+  .why-planfi h3,
+  .why-planfi p {
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .why-planfi h2 {
+    font-size: clamp(2.15rem, 2.85vw, 2.9rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .why-planfi h2 span {
+    font-weight: 700;
+  }
+
+  .why-planfi__cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.25rem, 1.75vw, 2rem);
+    margin-top: clamp(3.5rem, 5vw, 4.15rem);
+  }
+
+  .why-planfi__card {
+    min-height: 19.5rem;
+    padding: 1.85rem 1.65rem 1.8rem;
+    text-align: left;
+    background: rgba(83, 133, 144, 0.68);
+    border: 1px solid rgba(177, 215, 214, 0.48);
+    border-radius: 1.2rem;
+    box-shadow: 0 1rem 1.45rem rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    transition: var(--transition-transform);
+  }
+
+  .why-planfi__card.is-reveal-ready {
+    opacity: 0;
+    transform: translateY(1.35rem);
+    transition:
+      opacity 1120ms cubic-bezier(0.2, 0.65, 0.2, 1),
+      transform 1120ms cubic-bezier(0.2, 0.65, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .why-planfi__card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .why-planfi__card:hover {
+    transform: translateY(-10px);
+    transition: var(--transition-transform);
+  }
+
+  .why-planfi__card img {
+    width: 2.2rem;
+    height: 1.9rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .why-planfi__card h3 {
+    margin-top: 1.3rem;
+    font-size: clamp(1.22rem, 1.38vw, 1.42rem);
+    font-weight: 700;
+    line-height: 1.18;
+  }
+
+  .why-planfi__card p {
+    margin-top: 1.35rem;
+    font-size: clamp(1rem, 1.18vw, 1.18rem);
+    font-weight: 400;
+    line-height: 1.24;
+  }
+
+  .why-planfi__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    min-width: 17rem;
+    min-height: 3.25rem;
+    margin-top: clamp(3.1rem, 5vw, 3.75rem);
+    padding: 0.85rem 1.9rem;
+    color: var(--color-preto);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    background: var(--color-verde);
+    border-radius: 999px;
+    box-shadow: 0 0.75rem 1.1rem rgba(0, 0, 0, 0.24);
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .why-planfi__cta:hover,
+  .why-planfi__cta:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 1.2rem 1.8rem rgba(0, 0, 0, 0.24);
+  }
+
+  .why-planfi__cta:focus-visible {
+    outline: 2px solid var(--color-branco);
+    outline-offset: 4px;
+  }
+
+  .why-planfi__cta img {
+    width: 1.55rem;
+    height: 1.55rem;
+    flex: none;
+  }
+
+  @media (max-width: 1180px) {
+    .why-planfi__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(100%, 52rem);
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .why-planfi__inner {
+      width: 100%;
+      min-height: 0;
+      padding: 4.55rem 1.35rem 4.5rem;
+    }
+
+    .why-planfi h2 {
+      width: min(100%, 20rem);
+      margin: 0 auto;
+      font-size: clamp(1.72rem, 7.2vw, 1.9rem);
+      line-height: 1.12;
+    }
+
+    .why-planfi__cards {
+      grid-template-columns: 1fr;
+      gap: 1.9rem;
+      width: min(100%, 23.2rem);
+      margin-top: 2.85rem;
+    }
+
+    .why-planfi__card {
+      min-height: 16rem;
+      padding: 1.45rem 1.18rem 1.45rem;
+      border-radius: 1rem;
+    }
+
+    .why-planfi__card h3 {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      line-height: 1.28;
+    }
+
+    .why-planfi__card p {
+      margin-top: 1rem;
+      font-size: 0.98rem;
+      line-height: 1.12;
+    }
+
+    .why-planfi__cta {
+      min-width: min(13.2rem, 82%);
+      min-height: 2.2rem;
+      margin-top: 1.9rem;
+      padding: 0.58rem 1.2rem;
+      font-size: 0.86rem;
+    }
+
+    .why-planfi__cta img {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .why-planfi__inner {
+      padding-inline: 1.2rem;
+    }
+
+    .why-planfi__card p {
+      font-size: 0.94rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .why-planfi__card.is-reveal-ready {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const whyPlanFiReveals = document.querySelectorAll(
+    "[data-why-planfi-reveal]",
+  );
+
+  if (whyPlanFiReveals.length > 0) {
+    const showReveal = (element: Element) =>
+      element.classList.add("is-visible");
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      whyPlanFiReveals.forEach(showReveal);
+    } else {
+      whyPlanFiReveals.forEach((element) =>
+        element.classList.add("is-reveal-ready"),
+      );
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            showReveal(entry.target);
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.5, rootMargin: "0px" },
+      );
+
+      whyPlanFiReveals.forEach((element) => observer.observe(element));
+    }
+  }
+</script>

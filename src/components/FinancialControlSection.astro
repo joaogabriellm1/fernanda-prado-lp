@@ -1,0 +1,402 @@
+---
+const sectionContent = {
+  title: "Você tem uma boa renda, mas seu dinheiro some no final do mês?",
+  description:
+    "Cansado(a) de preencher planilhas na tentativa de saber para onde vai seu dinheiro e, mesmo assim, perder o controle?",
+  secondDescription:
+    "Conheça a PlanFi e comece a gerenciar suas finanças de um jeito fácil e prático.",
+  trialTitle: "Teste a PlanFi por 7 dias",
+  trialHighlight: "Comece agora",
+  trialDescription:
+    "e veja como organizar suas finanças de forma simples e prática.",
+  ctaLabel: "Testar grátis por 7 dias",
+  ctaLink: "https://fernandaprado.planfi.net/cadastro",
+};
+---
+
+<section class="financial-control" aria-labelledby="financial-control-title">
+  <div class="financial-control__inner">
+    <div class="financial-control__copy">
+      <h2 id="financial-control-title">{sectionContent.title}</h2>
+      <p>{sectionContent.description}</p>
+      <p>{sectionContent.secondDescription}</p>
+    </div>
+
+    <div class="financial-control__card" data-financial-reveal>
+      <h3>{sectionContent.trialTitle}</h3>
+      <p>
+        <strong>{sectionContent.trialHighlight}</strong> {sectionContent.trialDescription}
+      </p>
+      <a
+        class="financial-control__cta"
+        href={sectionContent.ctaLink}
+        target="_blank"
+        aria-label={sectionContent.ctaLabel}
+      >
+        <span>{sectionContent.ctaLabel}</span>
+        <svg height="18" width="18" aria-hidden="true" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+          <path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"
+          ></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .financial-control {
+    box-sizing: border-box;
+    background: var(--color-azul-escuro);
+    color: var(--color-branco);
+  }
+
+  .financial-control *,
+  .financial-control *::before,
+  .financial-control *::after {
+    box-sizing: inherit;
+  }
+
+  .financial-control__inner {
+    display: grid;
+    grid-template-columns: minmax(20rem, 30.625rem) minmax(28rem, 46.875rem);
+    align-items: center;
+    justify-content: center;
+    column-gap: clamp(4rem, 10vw, 12.5rem);
+    width: min(100%, 1440px);
+    min-height: 33.75rem;
+    margin: 0 auto;
+    padding: clamp(4.5rem, 8vw, 5.8rem) clamp(1.25rem, 6vw, 3rem);
+  }
+
+  .financial-control__copy h2,
+  .financial-control__card h3,
+  .financial-control__copy p,
+  .financial-control__card p {
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .financial-control__copy,
+  .financial-control__card {
+    min-width: 0;
+  }
+
+  .financial-control__copy h2 {
+    max-width: 11.8em;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.04;
+  }
+
+  .financial-control__copy p {
+    max-width: 32rem;
+    margin-top: 1.9rem;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.14;
+  }
+
+  .financial-control__copy p + p {
+    margin-top: 1.35rem;
+  }
+
+  .financial-control__card {
+    width: 100%;
+    min-height: 21.9rem;
+    padding: clamp(3.75rem, 5.2vw, 5.05rem) clamp(2rem, 4.4vw, 3.6rem);
+    border-radius: 1.25rem;
+    background: linear-gradient(
+      108deg,
+      var(--color-gradiente-inicio) 0%,
+      color-mix(
+          in srgb,
+          var(--color-gradiente-inicio) 54%,
+          var(--color-gradiente-fim) 46%
+        )
+        46%,
+      var(--color-gradiente-fim) 100%
+    );
+    box-shadow: 0 1.25rem 1.9rem rgba(0, 0, 0, 0.32);
+  }
+
+  .financial-control__card.is-reveal-ready {
+    opacity: 0;
+    transform: translateX(1.5rem);
+    transition:
+      opacity 1150ms cubic-bezier(0.2, 0.65, 0.2, 1),
+      transform 1150ms cubic-bezier(0.2, 0.65, 0.2, 1);
+  }
+
+  .financial-control__card.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .financial-control__card h3 {
+    font-size: clamp(1.9rem, 2.2vw, 2.12rem);
+    font-weight: 700;
+    line-height: 1.12;
+  }
+
+  .financial-control__card p {
+    max-width: 31rem;
+    margin-top: 2.35rem;
+    font-size: clamp(1.22rem, 1.45vw, 1.45rem);
+    font-weight: 400;
+    line-height: 1.14;
+  }
+
+  .financial-control__card strong {
+    font-weight: 700;
+  }
+
+  .financial-control__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-width: 18.25rem;
+    min-height: 3.2rem;
+    margin-top: 2rem;
+    padding: 0.85rem 1.9rem;
+    border-radius: 999px;
+    background: var(--color-verde);
+    box-shadow: 0 0.75rem 1rem rgba(0, 0, 0, 0.26);
+    color: var(--color-preto);
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .financial-control__cta:hover,
+  .financial-control__cta:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 1.25rem 2rem rgba(40, 246, 109, 0.22);
+  }
+
+  .financial-control__cta:focus-visible {
+    outline: 2px solid var(--color-azul-claro);
+    outline-offset: 4px;
+  }
+
+  .financial-control__cta img {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 1180px) {
+    .financial-control__inner {
+      grid-template-columns: minmax(18rem, 32rem) minmax(24rem, 38rem);
+      column-gap: clamp(2rem, 6vw, 5rem);
+    }
+    .financial-control__copy h2 {
+      font-size: 2.1rem;
+      line-height: 1.12;
+    }
+
+    .financial-control__copy p {
+      font-size: 1.05rem;
+    }
+
+    .financial-control__card h3 {
+      font-size: 1.7rem;
+      line-height: 1.12;
+    }
+
+    .financial-control__card p {
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .financial-control__inner {
+      grid-template-columns: 1fr;
+      row-gap: 3rem;
+      width: 80%;
+      max-width: 80%;
+      min-height: 0;
+      padding: clamp(3.6rem, 11vw, 4.25rem) 0 4.5rem;
+      text-align: center;
+    }
+
+    .financial-control__copy h2 {
+      max-width: 100%;
+      margin-inline: auto;
+      font-size: clamp(1.75rem, 7.35vw, 2rem);
+      line-height: 1.12;
+    }
+
+    .financial-control__copy p {
+      max-width: 100%;
+      margin: 2.3rem auto 0;
+      font-size: 1.1rem;
+      line-height: 1.18;
+    }
+
+    .financial-control__copy p + p {
+      margin-top: 1.05rem;
+    }
+
+    .financial-control__card {
+      min-height: 16rem;
+      border-radius: 1rem;
+    }
+
+    .financial-control__card h3 {
+      max-width: 100%;
+      margin-inline: auto;
+      font-size: 2rem;
+      line-height: 1.12;
+    }
+
+    .financial-control__card p {
+      max-width: 80%;
+      margin: 1.55rem auto 0;
+      font-size: clamp(0.8rem, 5vw, 1.2rem);
+      line-height: 1.16;
+    }
+
+    .financial-control__cta {
+      min-width: min(14.2rem, 100%);
+      min-height: 2.15rem;
+      margin-top: 2.5rem;
+      padding: 0.9rem 1.25rem;
+      font-size: 1rem;
+    }
+
+    .financial-control__cta img {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+  @media (max-width: 500px) {
+    .financial-control__inner {
+      width: 88%;
+      max-width: 88%;
+    }
+
+    .financial-control__copy h2 {
+      font-size: clamp(1.3rem, 7.35vw, 1.7rem);
+      line-height: 1.12;
+    }
+
+    .financial-control__copy p {
+      font-size: 0.9rem;
+    }
+
+    .financial-control__card {
+      padding: 0 auto;
+    }
+
+    .financial-control__card h3 {
+      max-width: 100%;
+      margin-inline: auto;
+      font-size: 1.8rem;
+      line-height: 1.12;
+    }
+
+    .financial-control__card p {
+      max-width: 80%;
+      margin: 1.55rem auto 0;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      line-height: 1.16;
+    }
+
+    .financial-control__cta {
+      font-size: 0.9rem;
+    }
+
+    .financial-control__cta img {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .financial-control__inner {
+      width: 90%;
+      max-width: 90%;
+    }
+
+    .financial-control__copy h2 {
+      font-size: 1.35rem;
+    }
+
+    .financial-control__copy p {
+      font-size: 0.9rem;
+    }
+
+    .financial-control__card {
+      padding: 30px 20px;
+    }
+
+    .financial-control__card h3 {
+      max-width: 100%;
+      margin-inline: auto;
+      font-size: 1.6rem;
+      line-height: 1.12;
+    }
+
+    .financial-control__card p {
+      max-width: 80%;
+      margin: 1.55rem auto 0;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+      line-height: 1.16;
+    }
+
+    .financial-control__cta {
+      font-size: 0.8rem;
+    }
+
+    .financial-control__cta img {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .financial-control__card.is-reveal-ready {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const financialReveal = document.querySelector("[data-financial-reveal]");
+
+  if (financialReveal instanceof HTMLElement) {
+    const showFinancialReveal = () =>
+      financialReveal.classList.add("is-visible");
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      showFinancialReveal();
+    } else {
+      financialReveal.classList.add("is-reveal-ready");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            showFinancialReveal();
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.5, rootMargin: "0px" },
+      );
+
+      observer.observe(financialReveal);
+    }
+  }
+</script>

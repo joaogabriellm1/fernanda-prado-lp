@@ -1,0 +1,374 @@
+---
+import chevronDownIcon from "../assets/icon/chevron-down.svg";
+import chevronUpIcon from "../assets/icon/chevron-up.svg";
+
+const faqItems = [
+  {
+    question: "Por que usar a PlanFi em vez de planilhas?",
+    answer:
+      "Porque você reduz retrabalho, evita inconsistências e centraliza a gestão das suas finanças. Com uma experiência amigável e dinâmica, fica mais fácil manter engajamento e disciplina.",
+  },
+  {
+    question: "O que a plataforma permite acompanhar?",
+    answer:
+      "A PlanFi é uma plataforma completa de planejamento financeiro, que permite estruturar orçamento, mapear dívidas, patrimônio, investimentos, objetivos e acompanhar seu planejamento de aposentadoria, trazendo uma visão completa da sua vida financeira.",
+  },
+  {
+    question: "Posso acessar de qualquer lugar?",
+    answer:
+      "Sim. A plataforma pode ser acessada tanto pelo celular quanto pelo computador ou tablet, o que facilita muito o acompanhamento da rotina financeira.",
+  },
+  {
+    question: "A plataforma substitui o acompanhamento profissional?",
+    answer:
+      "A PlanFi não substitui o acompanhamento profissional, mas funciona como uma importante ferramenta de apoio para organizar as finanças e dar mais clareza ao dia a dia financeiro.",
+  },
+  {
+    question: "Como funciona o teste grátis de 7 dias?",
+    answer:
+      "Assim que o período de teste for liberado, você terá acesso imediato a todos os recursos da ferramenta e poderá usá-la à vontade. Nossa equipe estará à disposição para tirar suas dúvidas. Se fizer sentido para você, poderá manter seu acesso ativo por meio de uma assinatura mensal.",
+  },
+  {
+    question: "A ferramenta é segura?",
+    answer:
+      "Sim. A plataforma utiliza dados seguros e criptografados, adotando boas práticas e padrões rigorosos para proteção de todas as informações.",
+  },
+  {
+    question: "Preciso me cadastrar antes de usar o aplicativo?",
+    answer:
+      'Sim. Para utilizar o app, primeiro realize o cadastro através <a href="https://fernandaprado.planfi.net/cadastro" target="_blank" rel="noopener noreferrer">deste link.</a>',
+  },
+  {
+    question: "Qual código devo usar no primeiro acesso?",
+    answer:
+      "Use o código <span>fernandaprado</span>, exatamente como está escrito.",
+  },
+];
+---
+
+<section class="faq" aria-labelledby="faq-title" data-faq-section>
+  <div class="faq__inner" id="faq">
+    <h2 id="faq-title">Perguntas Frequentes</h2>
+
+    <div class="faq__list">
+      {
+        faqItems.map((item, index) => {
+          const buttonId = `faq-button-${index}`;
+          const panelId = `faq-panel-${index}`;
+          const isOpen = index === 0;
+
+          return (
+            <article class:list={["faq__item", isOpen && "is-open"]}>
+              <button
+                class="faq__question"
+                type="button"
+                id={buttonId}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+              >
+                <span>{item.question}</span>
+                <span class="faq__icon" aria-hidden="true">
+                  <img
+                    class="faq__icon-down"
+                    src={chevronDownIcon.src}
+                    alt=""
+                    width="24"
+                    height="13"
+                    loading="lazy"
+                  />
+                  <img
+                    class="faq__icon-up"
+                    src={chevronUpIcon.src}
+                    alt=""
+                    width="14"
+                    height="8"
+                    loading="lazy"
+                  />
+                </span>
+              </button>
+
+              <div
+                class="faq__answer"
+                id={panelId}
+                role="region"
+                aria-labelledby={buttonId}
+                aria-hidden={!isOpen}
+              >
+                <div class="faq__answer-inner">
+                  <p set:html={item.answer} />
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background: #132528;
+    color: var(--color-branco);
+    overflow: hidden;
+  }
+
+  .faq__inner {
+    display: grid;
+    grid-template-columns: minmax(16rem, 25rem) minmax(30rem, 59.5rem);
+    justify-content: center;
+    column-gap: clamp(4rem, 9vw, 12rem);
+    width: min(100%, 1540px);
+    min-height: 51.8rem;
+    margin: 0 auto;
+    padding: clamp(5.8rem, 8vw, 7.6rem) clamp(1.5rem, 5vw, 3.75rem) 6.25rem;
+  }
+
+  .faq h2,
+  .faq p {
+    margin: 0;
+    letter-spacing: 0;
+  }
+
+  .faq h2 {
+    font-size: clamp(2.4rem, 3.1vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+  }
+
+  .faq__list {
+    width: 100%;
+    border-top: 1px solid rgba(111, 163, 154, 0.35);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid rgba(111, 163, 154, 0.35);
+  }
+
+  .faq__question {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.6rem;
+    align-items: center;
+    width: 100%;
+    min-height: 5.45rem;
+    padding: 1.25rem 1rem 1.25rem 1.55rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(1.12rem, 1.45vw, 1.5rem);
+    font-weight: 400;
+    line-height: 1.22;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faq__question:hover,
+  .faq__question:focus-visible {
+    color: color-mix(
+      in srgb,
+      var(--color-branco) 88%,
+      var(--color-gradiente-fim) 12%
+    );
+  }
+
+  .faq__question:focus-visible {
+    outline: 2px solid #75b6c7;
+    outline-offset: -2px;
+  }
+
+  .faq__icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .faq__icon img {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 1rem;
+    height: 1rem;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  .faq__icon .faq__icon-up,
+  .faq__question[aria-expanded="true"] .faq__icon-down {
+    display: none;
+  }
+
+  .faq__question[aria-expanded="true"] .faq__icon-up {
+    display: block;
+  }
+
+  .faq__answer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 320ms ease,
+      opacity 240ms ease;
+  }
+
+  .faq__item.is-open .faq__answer {
+    max-height: 14rem;
+    opacity: 1;
+  }
+
+  .faq__answer-inner {
+    padding: 0 4.25rem 1.95rem 1.55rem;
+  }
+
+  .faq__answer p {
+    max-width: 53rem;
+    font-size: clamp(1rem, 1.18vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.33;
+  }
+
+  .faq__answer p :global(a),
+  .faq__answer p :global(span) {
+    color: var(--color-azul);
+  }
+
+  .faq__answer p :global(a) {
+    text-decoration: underline;
+  }
+
+  .faq__answer p :global(span) {
+    font-weight: 700;
+  }
+
+  @media (max-width: 1180px) {
+    .faq__inner {
+      grid-template-columns: minmax(13rem, 18rem) minmax(28rem, 1fr);
+      column-gap: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .faq h2 {
+      font-size: 2.45rem;
+    }
+
+    .faq__question {
+      font-size: 1.15rem;
+    }
+
+    .faq__answer p {
+      font-size: 1rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .faq__inner {
+      grid-template-columns: 1fr;
+      row-gap: 2.6rem;
+      width: min(100%, 45rem);
+      min-height: 0;
+      padding: 4.9rem 1.6rem 4.9rem;
+    }
+
+    .faq h2 {
+      font-size: clamp(2rem, 5.6vw, 2.5rem);
+    }
+
+    .faq__question {
+      min-height: 4.8rem;
+      padding: 1.1rem 0.6rem 1.1rem 0;
+      font-size: 1.12rem;
+    }
+
+    .faq__answer-inner {
+      padding: 0 2.25rem 1.35rem 0;
+    }
+
+    .faq__answer p {
+      max-width: 100%;
+      font-size: 0.98rem;
+      line-height: 1.2;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .faq__inner {
+      padding: 4.45rem 1.2rem 4.1rem;
+    }
+
+    .faq h2 {
+      width: min(100%, 18rem);
+      font-size: clamp(1.9rem, 7.8vw, 2.05rem);
+      line-height: 1.12;
+    }
+
+    .faq__list {
+      border-top-color: rgba(111, 163, 154, 0.38);
+    }
+
+    .faq__item {
+      border-bottom-color: rgba(111, 163, 154, 0.38);
+    }
+
+    .faq__question {
+      grid-template-columns: minmax(0, 1fr) 1.35rem;
+      min-height: 4.9rem;
+      padding: 1rem 0.55rem 1rem 0;
+      font-size: 1.05rem;
+      line-height: 1.23;
+    }
+
+    .faq__icon {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    .faq__icon .faq__icon-down,
+    .faq__icon .faq__icon-up {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .faq__answer-inner {
+      padding: 0 1.6rem 1.15rem 0;
+    }
+
+    .faq__answer p {
+      font-size: 0.92rem;
+      line-height: 1.18;
+    }
+  }
+</style>
+
+<script>
+  const faqSections = document.querySelectorAll("[data-faq-section]");
+
+  faqSections.forEach((section) => {
+    const buttons = Array.from(section.querySelectorAll(".faq__question"));
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const targetId = button.getAttribute("aria-controls");
+        const targetPanel = targetId ? document.getElementById(targetId) : null;
+        const shouldOpen = button.getAttribute("aria-expanded") !== "true";
+
+        if (!shouldOpen) return;
+
+        buttons.forEach((currentButton) => {
+          const panelId = currentButton.getAttribute("aria-controls");
+          const panel = panelId ? document.getElementById(panelId) : null;
+
+          currentButton.setAttribute("aria-expanded", "false");
+          currentButton.closest(".faq__item")?.classList.remove("is-open");
+          if (panel) panel.setAttribute("aria-hidden", "true");
+        });
+
+        if (shouldOpen && targetPanel) {
+          button.setAttribute("aria-expanded", "true");
+          button.closest(".faq__item")?.classList.add("is-open");
+          targetPanel.setAttribute("aria-hidden", "false");
+        }
+      });
+    });
+  });
+</script>
